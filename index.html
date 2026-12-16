@@ -3,26 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prank screen</title>
+  <title>Banana firewall prank</title>
   <style>
     body { margin: 0; padding: 1rem; background: #070a07; color: #5eff79; font: 14px monospace; }
-    header { color: white; text-align: center; }
+    header { text-align: center; }
+    h1 { font-size: 1.4rem; }
+    #firewall { color: #ffe66d; font-size: 1.1rem; }
+    #status { color: white; }
     button { padding: .8rem 1.5rem; border: 0; border-radius: .4rem; cursor: pointer; }
-    #console { height: 65vh; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+    #console { height: 60vh; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
   <header>
     <h1>Prank simulation</h1>
-    <p id="status">No changes are being made.</p>
+    <p id="firewall">🍌 Banana firewall activated</p>
+    <p id="status">No changes are being made. Countdown: 60 seconds.</p>
     <button id="close" type="button">Stop prank</button>
   </header>
   <pre id="console" aria-hidden="true"></pre>
   <script>
     const lines = [
       'loading imaginary pixels', 'decoding rubber ducks',
-      'checking banana firewall', 'compiling imaginary code',
-      'rearranging virtual confetti', 'running prank simulation'
+      'banana firewall activated', 'compiling imaginary code',
+      'rearranging virtual confetti', 'scanning for rogue bananas'
     ];
     const consoleView = document.getElementById('console');
     const status = document.getElementById('status');
@@ -33,7 +37,8 @@
     function stop() {
       clearInterval(timer);
       consoleView.textContent = '';
-      status.textContent = 'Prank finished. Nothing was changed.';
+      document.getElementById('firewall').textContent = '🍌 Simulation complete';
+      status.textContent = "Your device is safe - you've been pranked! Nothing was changed.";
       button.hidden = true;
     }
 
@@ -43,7 +48,7 @@
         stop();
         return;
       }
-      status.textContent = `No changes are being made. Ends in ${seconds} seconds.`;
+      status.textContent = `No changes are being made. Countdown: ${seconds} seconds.`;
       const address = Math.floor(Math.random() * 65536).toString(16).padStart(4, '0').toUpperCase();
       const line = lines[Math.floor(Math.random() * lines.length)];
       consoleView.textContent += `[${address}] ${line}... OK\n`;
