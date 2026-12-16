@@ -3,42 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Banana firewall prank</title>
+  <title>Terminal simulation</title>
   <style>
-    body { margin: 0; padding: 1rem; background: #070a07; color: #5eff79; font: 14px monospace; }
-    header { text-align: center; }
-    h1 { font-size: 1.4rem; }
-    #firewall { color: #ffe66d; font-size: 1.1rem; }
-    #status { color: white; }
-    button { padding: .8rem 1.5rem; border: 0; border-radius: .4rem; cursor: pointer; }
-    #console { height: 60vh; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+    body { margin: 0; padding: 1rem; background: #030703; color: #5eff79; font: 16px monospace; }
+    header { border-bottom: 1px solid #228b40; padding-bottom: .8rem; }
+    h1 { margin: 0 0 .5rem; font-size: 1.5rem; }
+    p { margin: .4rem 0; }
+    #status { color: #c4eacb; }
+    button { padding: .6rem 1.2rem; background: #123a1b; border: 1px solid #5eff79; color: white; cursor: pointer; }
+    #console { height: 65vh; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 1.1rem; }
   </style>
 </head>
 <body>
   <header>
-    <h1>Prank simulation</h1>
-    <p id="firewall">🍌 Banana firewall activated</p>
-    <p id="status">No changes are being made. Countdown: 60 seconds.</p>
-    <button id="close" type="button">Stop prank</button>
+    <h1>SECURITY TERMINAL</h1>
+    <p id="host"></p>
+    <p id="status">SIMULATION - no device access. Time remaining: 60s.</p>
+    <button id="close" type="button">Stop</button>
   </header>
   <pre id="console" aria-hidden="true"></pre>
   <script>
     const lines = [
-      'loading imaginary pixels', 'decoding rubber ducks',
-      'banana firewall activated', 'compiling imaginary code',
-      'rearranging virtual confetti', 'scanning for rogue bananas'
+      'initializing simulated session',
+      'loading sample data blocks',
+      'analyzing test signatures',
+      'verifying simulated access token',
+      'processing sample cipher sequence',
+      'checking virtual network status',
+      'generating diagnostic report'
     ];
     const consoleView = document.getElementById('console');
     const status = document.getElementById('status');
     const button = document.getElementById('close');
     const end = Date.now() + 60000;
+    document.getElementById('host').textContent =
+      `EXAMPLE HOST: 192.0.2.${Math.floor(Math.random() * 254) + 1}`;
     let timer;
 
     function stop() {
       clearInterval(timer);
       consoleView.textContent = '';
-      document.getElementById('firewall').textContent = '🍌 Simulation complete';
-      status.textContent = "Your device is safe - you've been pranked! Nothing was changed.";
+      status.textContent = 'SIMULATION COMPLETE - no device data was accessed.';
       button.hidden = true;
     }
 
@@ -48,7 +53,7 @@
         stop();
         return;
       }
-      status.textContent = `No changes are being made. Countdown: ${seconds} seconds.`;
+      status.textContent = `SIMULATION - no device access. Time remaining: ${seconds}s.`;
       const address = Math.floor(Math.random() * 65536).toString(16).padStart(4, '0').toUpperCase();
       const line = lines[Math.floor(Math.random() * lines.length)];
       consoleView.textContent += `[${address}] ${line}... OK\n`;
@@ -59,7 +64,7 @@
     }
     button.addEventListener('click', stop);
     tick();
-    timer = setInterval(tick, 250);
+    timer = setInterval(tick, 160);
   </script>
 </body>
 </html>
